@@ -2,7 +2,10 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Candy Drop: Sling &amp; Smash</title>
   <style>
     /* ==========================================
@@ -477,9 +480,180 @@
       .stat-val { font-size: 13px; }
       .tray-btn { padding: 10px 4px; font-size: 10px; }
     }
+
+    /* ==========================================
+       MOBILE PORTRAIT "ROTATE YOUR PHONE" OVERLAY
+       ========================================== */
+    .rotate-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--bg-grad);
+      color: var(--text-main);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      gap: 16px;
+      touch-action: none;
+    }
+
+    .rotate-card {
+      padding: 28px 24px;
+      border-radius: 24px;
+      max-width: 340px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .rotate-phone-icon {
+      width: 56px;
+      height: 92px;
+      border: 4px solid var(--stage-accent);
+      border-radius: 14px;
+      position: relative;
+      box-shadow: 0 0 22px var(--stage-glow), inset 0 0 12px var(--stage-glow);
+      animation: rotatePhoneAnim 2.2s ease-in-out infinite;
+    }
+    .rotate-phone-icon::after {
+      content: '';
+      position: absolute;
+      bottom: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 4px;
+      border-radius: 9999px;
+      background: var(--stage-accent);
+    }
+
+    @keyframes rotatePhoneAnim {
+      0%, 15%   { transform: rotate(0deg); }
+      45%, 75%  { transform: rotate(-90deg); }
+      95%, 100% { transform: rotate(0deg); }
+    }
+
+    .rotate-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .rotate-sub {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .rotate-btn {
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 900px) and (orientation: portrait) {
+      .rotate-overlay { display: flex; }
+      .app-header,
+      .perspective-wrap,
+      .bottom-tray {
+        visibility: hidden;
+        pointer-events: none;
+      }
+    }
+
+    /* ==========================================
+       COMPACT MOBILE LANDSCAPE OPTIMIZATION
+       ========================================== */
+    @media (orientation: landscape) and (max-height: 550px) {
+      html, body {
+        width: 100vw;
+        height: 100dvh;
+        overflow: hidden;
+      }
+      body {
+        padding: 4px 8px;
+        gap: 4px;
+      }
+      .app-header {
+        padding: 0 2px;
+      }
+      .brand-title { font-size: 14px; }
+      .brand-sub { display: none; }
+      .biome-pill {
+        padding: 3px 8px;
+        font-size: 9px;
+      }
+      .icon-btn {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        font-size: 13px;
+      }
+      .main-card {
+        padding: 5px 6px;
+        border-radius: 14px;
+        gap: 4px;
+      }
+      .stats-bar {
+        gap: 4px;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .stat-box {
+        padding: 2px 4px;
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+      }
+      .stat-label { font-size: 7.5px; }
+      .stat-val {
+        font-size: 11px;
+        margin-top: 0;
+      }
+      .stat-biome { font-size: 10px; }
+      .board-well {
+        border-radius: 12px;
+      }
+      .hud-pill, .ability-pill {
+        top: 6px;
+        padding: 3px 8px;
+        font-size: 9px;
+      }
+      .bottom-tray {
+        padding: 4px 6px;
+        border-radius: 12px;
+        gap: 6px;
+      }
+      .tray-btn {
+        padding: 6px 8px;
+        border-radius: 9px;
+        font-size: 10px;
+      }
+    }
   </style>
 </head>
 <body>
+
+  <!-- Mobile Portrait Rotate Overlay -->
+  <div id="rotate-overlay" class="rotate-overlay" role="dialog" aria-label="Rotate Your Phone">
+    <div class="card-3d rotate-card">
+      <div class="rotate-phone-icon" aria-hidden="true"></div>
+      <h2 class="rotate-title">Rotate Your Phone</h2>
+      <p class="rotate-sub">Turn your device sideways to <strong>landscape mode</strong> for the best widescreen <strong>Candy Drop: Sling &amp; Smash</strong> experience.</p>
+      <button id="btn-rotate-lock" type="button" class="btn-emerald rotate-btn">Lock Landscape</button>
+    </div>
+  </div>
 
   <!-- Header Bar -->
   <header class="app-header">
@@ -492,6 +666,7 @@
     </div>
     <span id="header-biome-pill" class="biome-pill mono">STANDARD STUDIO</span>
     <div class="header-actions">
+      <button id="btn-fullscreen" type="button" class="btn-3d icon-btn" aria-label="Fullscreen and Lock Landscape" title="Fullscreen / Landscape">⛶</button>
       <button id="btn-sound" type="button" class="btn-3d icon-btn" aria-label="Toggle Sound" title="Toggle Sound">🔊</button>
       <button id="btn-theme" type="button" class="btn-3d icon-btn" aria-label="Toggle Dark or Light Mode" title="Dark / Light">☀️</button>
     </div>
@@ -742,7 +917,7 @@
       let statusLed = null, targetsPill = null, abilityPill = null;
       let overlay = null, overlayBadge = null, overlayTitle = null, overlaySub = null, overlayPrimary = null, overlayRetry = null;
       let btnHint = null, btnRestart = null, btnNext = null, btnSound = null, btnTheme = null;
-
+      let btnFullscreen = null, btnRotateLock = null;
       let viewScale = 1, viewOffsetX = 0, viewOffsetY = 0;
       let score = 0, best = 0, level = 1, levelStartScore = 0;
       let showHint = true, soundOn = true, audioCtx = null;
@@ -1943,8 +2118,8 @@
         overlayRetry = document.getElementById('overlay-retry'); btnHint = document.getElementById('btn-hint');
         btnRestart = document.getElementById('btn-restart'); btnNext = document.getElementById('btn-next');
         btnSound = document.getElementById('btn-sound'); btnTheme = document.getElementById('btn-theme');
-
-        initTheme();
+        btnFullscreen = document.getElementById('btn-fullscreen');
+        btnRotateLock = document.getElementById('btn-rotate-lock');
         loadBest();
         loadProgress();
         initWindStreaks();
@@ -1960,32 +2135,32 @@
         window.addEventListener('touchmove', (e) => { if (dragging) e.preventDefault(); onPointerMove(e); }, { passive: false });
         window.addEventListener('touchend', onPointerUp);
         window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('orientationchange', () => {
+          setTimeout(resizeCanvas, 120);
+        });
 
-        if (btnHint) {
-          btnHint.addEventListener('click', () => {
-            showHint = !showHint;
-            btnHint.textContent = showHint ? '💡 Hint: ON' : '💡 Hint: OFF';
-            btnHint.classList.toggle('btn-hint-on', showHint);
-            saveProgress();
-            playSfx('click');
-          });
+        async function enterLandscapeFullscreen() {
+          playSfx('click');
+          try {
+            if (!document.fullscreenElement) {
+              const el = document.documentElement;
+              if (el.requestFullscreen) await el.requestFullscreen();
+              else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
+            } else {
+              if (document.exitFullscreen) await document.exitFullscreen();
+              else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
+            }
+          } catch (_) {}
+          try {
+            if (document.fullscreenElement && screen.orientation && screen.orientation.lock) {
+              await screen.orientation.lock('landscape');
+            }
+          } catch (_) {}
+          setTimeout(resizeCanvas, 120);
         }
-        if (btnRestart) btnRestart.addEventListener('click', () => { playSfx('click'); loadLevel(level, true); });
-        if (btnNext) btnNext.addEventListener('click', () => { playSfx('click'); loadLevel(level + 1, false); });
-        if (overlayPrimary) {
-          overlayPrimary.addEventListener('click', () => {
-            playSfx('click');
-            if (levelState === 'cleared') loadLevel(level + 1, false); else loadLevel(level, true);
-          });
-        }
-        if (overlayRetry) overlayRetry.addEventListener('click', () => { playSfx('click'); loadLevel(level, true); });
-        if (btnSound) {
-          btnSound.addEventListener('click', () => {
-            soundOn = !soundOn; btnSound.textContent = soundOn ? '🔊' : '🔇';
-            saveProgress();
-            if (soundOn) playSfx('click');
-          });
-        }
+
+        if (btnFullscreen) btnFullscreen.addEventListener('click', enterLandscapeFullscreen);
+        if (btnRotateLock) btnRotateLock.addEventListener('click', enterLandscapeFullscreen);
         if (btnTheme) {
           btnTheme.addEventListener('click', () => {
             playSfx('click');
