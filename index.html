@@ -95,9 +95,50 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: flex-start;
+      padding: 0;
+      margin: 0;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      position: relative;
+      gap: 0;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================
+       HEADER BAR (FLOATING BORDERLESS)
+       ========================================== */
+    .app-header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      max-width: none;
+      display: flex;
+      align-items: center;
       justify-content: space-between;
-      padding: 10px;
+      padding: 10px 14px 4px;
       gap: 8px;
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    .app-header > * {
+      pointer-events: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
     }
 
     .mono {
@@ -162,21 +203,42 @@
     }
 
     .biome-pill {
-      padding: 5px 11px;
-      border-radius: 9999px;
+      padding: 4px 8px;
+      border-radius: 0;
       font-size: 10px;
       font-weight: 900;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--stage-accent);
-      border: 1px solid var(--stage-accent);
-      background: rgba(15, 23, 42, 0.45);
-      box-shadow: 0 0 14px var(--stage-glow);
+      border: none;
+      background: transparent;
+      box-shadow: none;
       white-space: nowrap;
-      transition: color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+      transition: color 0.3s ease;
     }
     html[data-theme="light"] .biome-pill {
-      background: rgba(255, 255, 255, 0.72);
+      background: transparent;
+      text-shadow: 0 1px 4px rgba(255, 255, 255, 0.75);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .card-3d {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+
+    .well-3d {
+      background: transparent;
+      box-shadow: none;
+      border: none;
     }
 
     .header-actions {
@@ -249,22 +311,33 @@
     }
 
     .icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      font-size: 15px;
+      width: 34px;
+      height: 34px;
+      border-radius: 0;
+      font-size: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      color: var(--text-main);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+      cursor: pointer;
+    }
+    .icon-btn:active:not(:disabled) {
+      transform: scale(0.92);
+      box-shadow: none;
     }
 
     /* ==========================================
-       MAIN 3D STUDIO CHASSIS
+       FULL-BLEED BACKDROP PLAYFIELD
        ========================================== */
     .perspective-wrap {
       width: 100%;
-      max-width: 1020px;
+      max-width: none;
+      height: 100%;
       flex: 1;
       min-height: 0;
       perspective: 1200px;
@@ -273,29 +346,45 @@
 
     .main-card {
       width: 100%;
-      border-radius: 24px;
-      padding: 10px;
+      height: 100%;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 0;
       min-height: 0;
+      position: relative;
+      background: transparent;
+      border: none;
+      box-shadow: none;
       transform-style: preserve-3d;
       transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-      transition: transform 0.14s ease-out, box-shadow 0.35s ease;
-      box-shadow: var(--card-shadow), 0 0 32px var(--stage-glow);
+      transition: transform 0.14s ease-out;
     }
 
     .stats-bar {
+      position: absolute;
+      top: 46px;
+      left: 0;
+      right: 0;
+      width: 100%;
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 7px;
-      flex-shrink: 0;
+      gap: 4px;
+      padding: 2px 12px 0;
+      z-index: 11;
+      pointer-events: none;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
     }
 
     .stat-box {
-      border-radius: 14px;
-      padding: 5px 6px;
+      padding: 2px 4px;
       text-align: center;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      border-radius: 0;
     }
 
     .stat-label {
@@ -318,14 +407,15 @@
 
     .board-well {
       position: relative;
+      width: 100%;
+      height: 100%;
       flex: 1;
       min-height: 0;
-      border-radius: 18px;
+      border-radius: 0;
       overflow: hidden;
-      border: 1.5px solid var(--stage-accent);
-      box-shadow: var(--well-shadow), 0 0 22px var(--stage-glow);
-      background: var(--sky-top);
-      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+      border: none;
+      box-shadow: none;
+      background: transparent;
     }
 
     canvas {
@@ -341,34 +431,40 @@
 
     .hud-pill {
       position: absolute;
-      top: 10px;
-      left: 10px;
-      padding: 5px 10px;
-      border-radius: 9999px;
-      background: rgba(9, 11, 18, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #f4f6fb;
+      top: 86px;
+      left: 14px;
+      padding: 2px 0;
+      border-radius: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      color: var(--text-main);
       font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
+      font-weight: 900;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       pointer-events: none;
-      backdrop-filter: blur(4px);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
     }
 
     .ability-pill {
       position: absolute;
-      top: 10px;
-      right: 10px;
-      padding: 5px 11px;
-      border-radius: 9999px;
-      background: rgba(16, 185, 129, 0.92);
-      color: #022c22;
+      top: 86px;
+      right: 14px;
+      padding: 2px 0;
+      border-radius: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      color: #34d399;
       font-size: 10px;
       font-weight: 900;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       pointer-events: none;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
       opacity: 0;
       transform: translateY(-4px);
       transition: opacity 0.2s ease, transform 0.2s ease;
@@ -384,7 +480,7 @@
     .game-overlay {
       position: absolute;
       inset: 0;
-      border-radius: 18px;
+      border-radius: 0;
       background: var(--overlay-bg);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
@@ -439,18 +535,12 @@
       text-transform: uppercase;
     }
 
-    /* ==========================================
-       BOTTOM TRAY
-       ========================================== */
-    .bottom-tray {
-      width: 100%;
-      max-width: 1020px;
-      border-radius: 18px;
-      padding: 8px;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      flex-shrink: 0;
+    @media (max-width: 640px) {
+      body { padding: 0; gap: 0; }
+      .biome-pill { display: none; }
+      .stats-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .main-card { padding: 0; border-radius: 0; }
+      .stat-val { font-size: 13px; }
     }
 
     .tray-btn {
@@ -573,8 +663,7 @@
     }
 
     .rotate-overlay.dismissed ~ .app-header,
-    .rotate-overlay.dismissed ~ .perspective-wrap,
-    .rotate-overlay.dismissed ~ .bottom-tray {
+    .rotate-overlay.dismissed ~ .perspective-wrap {
       visibility: visible;
       pointer-events: auto;
     }
@@ -582,8 +671,7 @@
     @media (max-width: 900px) and (orientation: portrait) {
       .rotate-overlay:not(.dismissed) { display: flex; }
       .rotate-overlay:not(.dismissed) ~ .app-header,
-      .rotate-overlay:not(.dismissed) ~ .perspective-wrap,
-      .rotate-overlay:not(.dismissed) ~ .bottom-tray {
+      .rotate-overlay:not(.dismissed) ~ .perspective-wrap {
         visibility: hidden;
         pointer-events: none;
       }
@@ -599,36 +687,37 @@
         overflow: hidden;
       }
       body {
-        padding: 4px 8px;
-        gap: 4px;
+        padding: 0;
+        gap: 0;
       }
       .app-header {
-        padding: 0 2px;
+        padding: 4px 10px 2px;
       }
       .brand-title { font-size: 14px; }
       .brand-sub { display: none; }
       .biome-pill {
-        padding: 3px 8px;
+        padding: 2px 6px;
         font-size: 9px;
       }
       .icon-btn {
-        width: 30px;
-        height: 30px;
-        border-radius: 9px;
-        font-size: 13px;
+        width: 28px;
+        height: 28px;
+        font-size: 14px;
       }
       .main-card {
-        padding: 5px 6px;
-        border-radius: 14px;
-        gap: 4px;
+        padding: 0;
+        border-radius: 0;
+        gap: 0;
       }
       .stats-bar {
+        top: 32px;
         gap: 4px;
+        padding: 0 10px;
         grid-template-columns: repeat(5, minmax(0, 1fr));
       }
       .stat-box {
-        padding: 2px 4px;
-        border-radius: 9px;
+        padding: 1px 4px;
+        border-radius: 0;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -641,22 +730,12 @@
       }
       .stat-biome { font-size: 10px; }
       .board-well {
-        border-radius: 12px;
+        border-radius: 0;
       }
       .hud-pill, .ability-pill {
-        top: 6px;
-        padding: 3px 8px;
+        top: 52px;
+        padding: 2px 0;
         font-size: 9px;
-      }
-      .bottom-tray {
-        padding: 4px 6px;
-        border-radius: 12px;
-        gap: 6px;
-      }
-      .tray-btn {
-        padding: 6px 8px;
-        border-radius: 9px;
-        font-size: 10px;
       }
     }
   </style>
@@ -697,23 +776,23 @@
   <div class="perspective-wrap">
     <main id="main-card" class="card-3d main-card">
       <div class="stats-bar">
-        <div class="well-3d stat-box">
+        <div class="stat-box">
           <div class="stat-label">Score</div>
           <div id="score-val" class="stat-val mono">0</div>
         </div>
-        <div class="well-3d stat-box">
+        <div class="stat-box">
           <div class="stat-label">Best</div>
           <div id="best-val" class="stat-val stat-accent mono">0</div>
         </div>
-        <div class="well-3d stat-box">
+        <div class="stat-box">
           <div class="stat-label">Shots</div>
           <div id="shots-val" class="stat-val stat-warn mono">4</div>
         </div>
-        <div class="well-3d stat-box">
+        <div class="stat-box">
           <div class="stat-label">Level</div>
           <div id="level-val" class="stat-val mono">1</div>
         </div>
-        <div class="well-3d stat-box">
+        <div class="stat-box">
           <div class="stat-label">Biome Physics</div>
           <div id="biome-tag-val" class="stat-val stat-biome mono">1.0G · 0W</div>
         </div>
@@ -736,13 +815,6 @@
       </div>
     </main>
   </div>
-
-  <!-- Bottom 3-Button Tactile Tray -->
-  <section class="card-3d bottom-tray">
-    <button id="btn-hint" type="button" class="btn-3d tray-btn btn-hint-on">💡 Hint: ON</button>
-    <button id="btn-restart" type="button" class="btn-amber tray-btn">↺ Restart</button>
-    <button id="btn-next" type="button" class="btn-emerald tray-btn" disabled>Next ▸</button>
-  </section>
 
   <script>
     (() => {
@@ -937,7 +1009,7 @@
       let scoreEl = null, bestEl = null, shotsEl = null, levelEl = null, biomeTagEl = null, headerBiomePill = null;
       let statusLed = null, targetsPill = null, abilityPill = null;
       let overlay = null, overlayBadge = null, overlayTitle = null, overlaySub = null, overlayPrimary = null, overlayRetry = null;
-      let btnHint = null, btnRestart = null, btnNext = null, btnSound = null, btnTheme = null;
+      let btnSound = null, btnTheme = null;
       let btnFullscreen = null, btnRotateLock = null, btnPlayAnyway = null;
       let viewScale = 1, viewOffsetX = 0, viewOffsetY = 0;
       let score = 0, best = 0, level = 1, levelStartScore = 0;
@@ -1028,15 +1100,10 @@
               if (Number.isFinite(data.level) && data.level >= 1) level = Math.floor(data.level);
               if (Number.isFinite(data.score) && data.score >= 0) score = Math.floor(data.score);
               if (Number.isFinite(data.levelStartScore) && data.levelStartScore >= 0) levelStartScore = Math.floor(data.levelStartScore);
-              if (typeof data.showHint === 'boolean') showHint = data.showHint;
               if (typeof data.soundOn === 'boolean') soundOn = data.soundOn;
             }
           }
         } catch (_) {}
-        if (btnHint) {
-          btnHint.textContent = showHint ? '💡 Hint: ON' : '💡 Hint: OFF';
-          btnHint.classList.toggle('btn-hint-on', showHint);
-        }
         if (btnSound) btnSound.textContent = soundOn ? '🔊' : '🔇';
       }
 
@@ -1158,7 +1225,6 @@
         pullVec = { x: 0, y: 0 };
         settleTimer = 0;
         levelState = 'aim';
-        if (btnNext) btnNext.disabled = true;
         if (overlay) overlay.classList.add('hidden');
         if (statusLed) statusLed.className = 'status-led';
 
@@ -1582,7 +1648,6 @@
               const bonus = shotsLeft * 400;
               if (bonus > 0) { score += bonus; saveBest(); }
               levelState = 'cleared';
-              if (btnNext) btnNext.disabled = false;
               if (statusLed) statusLed.className = 'status-led';
               playSfx('levelup');
               if (overlayBadge) overlayBadge.textContent = `Level ${level} Clear`;
@@ -1629,7 +1694,6 @@
               if (overlay) overlay.classList.remove('hidden');
             } else {
               levelState = 'cleared';
-              if (btnNext) btnNext.disabled = false;
               if (statusLed) statusLed.className = 'status-led';
               playSfx('levelup');
               if (overlayBadge) overlayBadge.textContent = `Level ${level} Clear`;
@@ -2143,8 +2207,7 @@
         abilityPill = document.getElementById('ability-pill'); overlay = document.getElementById('overlay');
         overlayBadge = document.getElementById('overlay-badge'); overlayTitle = document.getElementById('overlay-title');
         overlaySub = document.getElementById('overlay-sub'); overlayPrimary = document.getElementById('overlay-primary');
-        overlayRetry = document.getElementById('overlay-retry'); btnHint = document.getElementById('btn-hint');
-        btnRestart = document.getElementById('btn-restart'); btnNext = document.getElementById('btn-next');
+        overlayRetry = document.getElementById('overlay-retry');
         btnSound = document.getElementById('btn-sound'); btnTheme = document.getElementById('btn-theme');
         btnFullscreen = document.getElementById('btn-fullscreen');
         btnRotateLock = document.getElementById('btn-rotate-lock');
@@ -2204,34 +2267,12 @@
             resizeCanvas();
           });
         }
-        if (btnHint) {
-          btnHint.addEventListener('click', () => {
-            playSfx('click');
-            showHint = !showHint;
-            btnHint.textContent = showHint ? '💡 Hint: ON' : '💡 Hint: OFF';
-            btnHint.classList.toggle('btn-hint-on', showHint);
-            saveProgress();
-          });
-        }
         if (btnSound) {
           btnSound.addEventListener('click', () => {
             soundOn = !soundOn;
             btnSound.textContent = soundOn ? '🔊' : '🔇';
             if (soundOn) playSfx('click');
             saveProgress();
-          });
-        }
-        if (btnRestart) {
-          btnRestart.addEventListener('click', () => {
-            playSfx('click');
-            loadLevel(level, true);
-          });
-        }
-        if (btnNext) {
-          btnNext.addEventListener('click', () => {
-            if (btnNext.disabled) return;
-            playSfx('click');
-            loadLevel(level + 1, false);
           });
         }
         if (overlayPrimary) {
