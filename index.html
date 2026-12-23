@@ -15,22 +15,12 @@
     html[data-theme="dark"] {
       color-scheme: dark;
       --bg-base: #07080c;
-      --bg-grad: radial-gradient(circle at 50% 0%, #1d2230 0%, #07080c 70%);
-      --card-bg: linear-gradient(155deg, #1b1e28 0%, #0f1117 100%);
-      --card-border: #303646;
-      --card-shadow: 0 22px 44px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-      --well-bg: #0b0d13;
-      --well-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.9), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
-      --btn-bg: linear-gradient(180deg, #282c38 0%, #171a22 100%);
-      --btn-border: #3d4354;
-      --btn-shadow: 0 4px 0 #07080c, 0 7px 14px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      --btn-active-shadow: 0 1px 0 #07080c, 0 2px 5px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(0, 0, 0, 0.45);
       --text-main: #f4f6fb;
       --text-muted: #94a3b8;
       --accent: #10b981;
       --stage-accent: #22d3ee;
-      --stage-glow: rgba(34, 211, 238, 0.3);
-      --overlay-bg: rgba(7, 8, 12, 0.86);
+      --stage-glow: rgba(34, 211, 238, 0.30);
+      --overlay-bg: rgba(7, 8, 12, 0.82);
       --sky-top: #091224;
       --sky-mid: #13223b;
       --sky-bot: #1e2d48;
@@ -38,28 +28,21 @@
       --hill-near: #122038;
       --ground-top: #38bdf8;
       --ground-body: #0c1526;
-      --grid-line: rgba(148, 163, 184, 0.12);
+      --grid-line: rgba(148, 163, 184, 0.10);
+      --btn-bg: linear-gradient(180deg, #282c38 0%, #171a22 100%);
+      --btn-border: #3d4354;
+      --btn-shadow: 0 4px 0 #07080c, 0 7px 14px rgba(0, 0, 0, 0.5);
     }
 
     html[data-theme="light"] {
       color-scheme: light;
       --bg-base: #dce4ee;
-      --bg-grad: radial-gradient(circle at 50% 0%, #f8fafc 0%, #cfd9e6 74%);
-      --card-bg: linear-gradient(155deg, #ffffff 0%, #e9eff6 100%);
-      --card-border: #cbd5e1;
-      --card-shadow: 0 16px 32px rgba(15, 23, 42, 0.15), 0 4px 8px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.96);
-      --well-bg: #d4dfe9;
-      --well-shadow: inset 0 3px 8px rgba(15, 23, 42, 0.18), inset 0 -1px 0 rgba(255, 255, 255, 0.85);
-      --btn-bg: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
-      --btn-border: #cbd5e1;
-      --btn-shadow: 0 4px 0 #94a3b8, 0 6px 12px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      --btn-active-shadow: 0 1px 0 #94a3b8, 0 2px 4px rgba(15, 23, 42, 0.12), inset 0 1px 2px rgba(15, 23, 42, 0.16);
       --text-main: #0f172a;
       --text-muted: #475569;
       --accent: #059669;
       --stage-accent: #0284c7;
       --stage-glow: rgba(2, 132, 199, 0.24);
-      --overlay-bg: rgba(241, 245, 249, 0.9);
+      --overlay-bg: rgba(241, 245, 249, 0.88);
       --sky-top: #7dd3fc;
       --sky-mid: #bae6fd;
       --sky-bot: #eef6ff;
@@ -68,6 +51,9 @@
       --ground-top: #0284c7;
       --ground-body: #334155;
       --grid-line: rgba(15, 23, 42, 0.08);
+      --btn-bg: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+      --btn-border: #cbd5e1;
+      --btn-shadow: 0 4px 0 #94a3b8, 0 6px 12px rgba(15, 23, 42, 0.12);
     }
 
     *, *::before, *::after {
@@ -80,29 +66,13 @@
     html, body {
       margin: 0;
       padding: 0;
-      width: 100%;
-      height: 100dvh;
-      overflow: hidden;
-      touch-action: manipulation;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-base);
-      background-image: var(--bg-grad);
-      color: var(--text-main);
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-
-    body {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 0;
-      margin: 0;
       width: 100vw;
       height: 100dvh;
       overflow: hidden;
-      position: relative;
-      gap: 0;
+      touch-action: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
     }
 
     .mono {
@@ -111,24 +81,55 @@
     }
 
     /* ==========================================
-       HEADER BAR (FLOATING BORDERLESS)
+       FULL-BLEED APP SHELL + FORCED LANDSCAPE
+       ========================================== */
+    #app-shell {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    #app-shell.force-landscape {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 100dvh;
+      height: 100vw;
+      transform: translate(-50%, -50%) rotate(90deg);
+      transform-origin: center center;
+    }
+
+    /* Full-bleed Canvas */
+    #game-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+    #game-canvas:active {
+      cursor: grabbing;
+    }
+
+    /* ==========================================
+       FLOATING BORDERLESS HEADER
        ========================================== */
     .app-header {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      width: 100%;
-      max-width: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 14px 4px;
+      padding: 10px 16px 4px;
       gap: 8px;
       z-index: 12;
       pointer-events: none;
     }
-
     .app-header > * {
       pointer-events: auto;
     }
@@ -137,39 +138,12 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      min-width: 0;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
-    }
-
-    .mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* ==========================================
-       HEADER BAR
-       ========================================== */
-    .app-header {
-      width: 100%;
-      max-width: 1020px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 4px;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
     }
 
     .status-led {
-      width: 11px;
-      height: 11px;
+      width: 10px;
+      height: 10px;
       border-radius: 9999px;
       background-color: #10b981;
       box-shadow: 0 0 10px #10b981;
@@ -187,7 +161,7 @@
 
     .brand-title {
       margin: 0;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 900;
       letter-spacing: -0.02em;
       line-height: 1;
@@ -195,7 +169,7 @@
 
     .brand-sub {
       margin: 2px 0 0;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -203,117 +177,29 @@
     }
 
     .biome-pill {
-      padding: 4px 8px;
-      border-radius: 0;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 900;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--stage-accent);
-      border: none;
-      background: transparent;
-      box-shadow: none;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.72);
       white-space: nowrap;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
-      transition: color 0.3s ease;
+      pointer-events: none;
     }
     html[data-theme="light"] .biome-pill {
-      background: transparent;
-      text-shadow: 0 1px 4px rgba(255, 255, 255, 0.75);
+      text-shadow: 0 1px 4px rgba(255, 255, 255, 0.85);
     }
 
     .header-actions {
       display: flex;
       align-items: center;
       gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .card-3d {
-      background: transparent;
-      border: none;
-      box-shadow: none;
-    }
-
-    .well-3d {
-      background: transparent;
-      box-shadow: none;
-      border: none;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .card-3d {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      box-shadow: var(--card-shadow);
-    }
-
-    .well-3d {
-      background: var(--well-bg);
-      box-shadow: var(--well-shadow);
-      border: 1px solid var(--card-border);
-    }
-
-    .btn-3d {
-      background: var(--btn-bg);
-      border: 1px solid var(--btn-border);
-      box-shadow: var(--btn-shadow);
-      color: var(--text-main);
-      transform: translateY(0);
-      transition: transform 0.06s ease, box-shadow 0.06s ease, opacity 0.15s ease;
-      cursor: pointer;
-    }
-    .btn-3d:active:not(:disabled) {
-      transform: translateY(3px);
-      box-shadow: var(--btn-active-shadow);
-    }
-    .btn-3d:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-emerald {
-      background: linear-gradient(180deg, #34d399 0%, #10b981 60%, #059669 100%);
-      border: 1px solid #6ee7b7;
-      box-shadow: 0 4px 0 #047857, 0 8px 16px rgba(16, 185, 129, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-      color: #022c22;
-      transform: translateY(0);
-      transition: transform 0.06s ease, box-shadow 0.06s ease, opacity 0.15s ease;
-      cursor: pointer;
-    }
-    .btn-emerald:active:not(:disabled) {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #047857, 0 3px 8px rgba(16, 185, 129, 0.22);
-    }
-    .btn-emerald:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-amber {
-      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 60%, #d97706 100%);
-      border: 1px solid #fde68a;
-      box-shadow: 0 4px 0 #b45309, 0 6px 14px rgba(245, 158, 11, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-      color: #271500;
-      transform: translateY(0);
-      transition: transform 0.06s ease, box-shadow 0.06s ease;
-      cursor: pointer;
-    }
-    .btn-amber:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #b45309, 0 2px 6px rgba(245, 158, 11, 0.2);
     }
 
     .icon-btn {
       width: 34px;
       height: 34px;
-      border-radius: 0;
+      border-radius: 9999px;
       font-size: 16px;
       display: flex;
       align-items: center;
@@ -321,166 +207,137 @@
       padding: 0;
       background: transparent;
       border: none;
-      box-shadow: none;
       color: var(--text-main);
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
       cursor: pointer;
+      transition: transform 0.08s ease, color 0.2s ease;
     }
-    .icon-btn:active:not(:disabled) {
-      transform: scale(0.92);
-      box-shadow: none;
+    .icon-btn:active {
+      transform: scale(0.88);
+    }
+    .icon-btn.is-active {
+      color: var(--stage-accent);
     }
 
     /* ==========================================
-       FULL-BLEED BACKDROP PLAYFIELD
+       FLOATING BORDERLESS STATS BAR
        ========================================== */
-    .perspective-wrap {
-      width: 100%;
-      max-width: none;
-      height: 100%;
-      flex: 1;
-      min-height: 0;
-      perspective: 1200px;
-      display: flex;
-    }
-
-    .main-card {
-      width: 100%;
-      height: 100%;
-      border-radius: 0;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      min-height: 0;
-      position: relative;
-      background: transparent;
-      border: none;
-      box-shadow: none;
-      transform-style: preserve-3d;
-      transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-      transition: transform 0.14s ease-out;
-    }
-
     .stats-bar {
       position: absolute;
       top: 46px;
-      left: 0;
-      right: 0;
-      width: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(92%, 720px);
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 4px;
-      padding: 2px 12px 0;
+      gap: 6px;
       z-index: 11;
       pointer-events: none;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.72);
     }
 
     .stat-box {
-      padding: 2px 4px;
       text-align: center;
-      background: transparent;
-      border: none;
-      box-shadow: none;
-      border-radius: 0;
     }
 
     .stat-label {
       font-size: 8.5px;
       font-weight: 800;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       color: var(--text-muted);
       text-transform: uppercase;
     }
 
     .stat-val {
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 900;
-      line-height: 1.25;
+      line-height: 1.2;
       margin-top: 1px;
     }
-    .stat-accent { color: var(--accent); }
-    .stat-warn { color: #f59e0b; }
-    .stat-biome { color: var(--stage-accent); font-size: 12px; }
+    .stat-accent { color: #34d399; }
+    .stat-warn { color: #fbbf24; }
+    .stat-biome { color: var(--stage-accent); font-size: 13px; }
 
-    .board-well {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      flex: 1;
-      min-height: 0;
-      border-radius: 0;
-      overflow: hidden;
-      border: none;
-      box-shadow: none;
-      background: transparent;
-    }
-
-    canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-      touch-action: none;
-      cursor: grab;
-    }
-    canvas:active {
-      cursor: grabbing;
-    }
-
-    .hud-pill {
+    /* ==========================================
+       FLOATING HUD LABELS (BOTTOM-LEFT & MID-AIR)
+       ========================================== */
+    .targets-label {
       position: absolute;
-      top: 86px;
-      left: 14px;
-      padding: 2px 0;
-      border-radius: 0;
-      background: transparent;
-      border: none;
-      box-shadow: none;
+      bottom: 12px;
+      left: 16px;
+      z-index: 11;
+      pointer-events: none;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       color: var(--text-main);
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      pointer-events: none;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
     }
 
-    .ability-pill {
+    .ability-label {
       position: absolute;
-      top: 86px;
-      right: 14px;
-      padding: 2px 0;
-      border-radius: 0;
-      background: transparent;
-      border: none;
-      box-shadow: none;
-      color: #34d399;
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      top: 96px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      z-index: 11;
       pointer-events: none;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #67e8f9;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
       opacity: 0;
-      transform: translateY(-4px);
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
-    .ability-pill.show {
+    .ability-label.show {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateX(-50%) translateY(0);
     }
 
     /* ==========================================
-       OVERLAY MODAL
+       DISMISSIBLE FACEBOOK WEBVIEW BANNER
+       ========================================== */
+    .fb-banner {
+      display: none;
+      position: absolute;
+      bottom: 10px;
+      right: 14px;
+      z-index: 30;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      background: rgba(9, 11, 18, 0.82);
+      color: #f4f6fb;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .fb-banner.show {
+      display: flex;
+    }
+    .fb-banner button {
+      background: rgba(34, 211, 238, 0.22);
+      color: #67e8f9;
+      border: none;
+      border-radius: 9999px;
+      padding: 3px 8px;
+      font-size: 9px;
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    /* ==========================================
+       LEVEL CLEAR / GAME OVER OVERLAY
        ========================================== */
     .game-overlay {
       position: absolute;
       inset: 0;
-      border-radius: 0;
       background: var(--overlay-bg);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
@@ -490,9 +347,11 @@
       justify-content: center;
       padding: 20px;
       text-align: center;
-      z-index: 20;
+      z-index: 25;
     }
-    .game-overlay.hidden { display: none; }
+    .game-overlay.hidden {
+      display: none;
+    }
 
     .overlay-badge {
       font-size: 10px;
@@ -505,7 +364,7 @@
 
     .overlay-title {
       margin: 0 0 8px;
-      font-size: 28px;
+      font-size: 30px;
       font-weight: 900;
       letter-spacing: -0.02em;
       line-height: 1.05;
@@ -533,304 +392,117 @@
       font-weight: 900;
       letter-spacing: 0.08em;
       text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.06s ease;
+    }
+    .overlay-btn:active {
+      transform: translateY(2px);
     }
 
-    @media (max-width: 640px) {
-      body { padding: 0; gap: 0; }
-      .biome-pill { display: none; }
-      .stats-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .main-card { padding: 0; border-radius: 0; }
-      .stat-val { font-size: 13px; }
+    .btn-emerald {
+      background: linear-gradient(180deg, #34d399 0%, #10b981 60%, #059669 100%);
+      border: 1px solid #6ee7b7;
+      box-shadow: 0 4px 0 #047857, 0 8px 16px rgba(16, 185, 129, 0.28);
+      color: #022c22;
     }
 
-    .tray-btn {
-      padding: 11px 8px;
-      border-radius: 12px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .btn-hint-on {
-      border-color: var(--stage-accent);
-      box-shadow: var(--btn-shadow), 0 0 12px var(--stage-glow);
-      color: var(--stage-accent);
-    }
-
-    @media (max-width: 640px) {
-      body { padding: 6px; gap: 6px; }
-      .biome-pill { display: none; }
-      .stats-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .main-card { padding: 8px; border-radius: 18px; }
-      .stat-val { font-size: 13px; }
-      .tray-btn { padding: 10px 4px; font-size: 10px; }
-    }
-
-    /* ==========================================
-       MOBILE PORTRAIT "ROTATE YOUR PHONE" OVERLAY
-       ========================================== */
-    .rotate-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: var(--bg-grad);
+    .btn-neutral {
+      background: var(--btn-bg);
+      border: 1px solid var(--btn-border);
+      box-shadow: var(--btn-shadow);
       color: var(--text-main);
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 28px;
-      gap: 16px;
-      touch-action: none;
     }
 
-    .rotate-card {
-      padding: 28px 24px;
-      border-radius: 24px;
-      max-width: 340px;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .rotate-phone-icon {
-      width: 56px;
-      height: 92px;
-      border: 4px solid var(--stage-accent);
-      border-radius: 14px;
-      position: relative;
-      box-shadow: 0 0 22px var(--stage-glow), inset 0 0 12px var(--stage-glow);
-      animation: rotatePhoneAnim 2.2s ease-in-out infinite;
-    }
-    .rotate-phone-icon::after {
-      content: '';
-      position: absolute;
-      bottom: 7px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 18px;
-      height: 4px;
-      border-radius: 9999px;
-      background: var(--stage-accent);
-    }
-
-    @keyframes rotatePhoneAnim {
-      0%, 15%   { transform: rotate(0deg); }
-      45%, 75%  { transform: rotate(-90deg); }
-      95%, 100% { transform: rotate(0deg); }
-    }
-
-    .rotate-title {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-    }
-
-    .rotate-sub {
-      margin: 0;
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
-    .rotate-btn {
-      padding: 10px 20px;
-      border-radius: 12px;
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .rotate-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .rotate-overlay.dismissed {
-      display: none !important;
-    }
-
-    .rotate-overlay.dismissed ~ .app-header,
-    .rotate-overlay.dismissed ~ .perspective-wrap {
-      visibility: visible;
-      pointer-events: auto;
-    }
-
-    @media (max-width: 900px) and (orientation: portrait) {
-      .rotate-overlay:not(.dismissed) { display: flex; }
-      .rotate-overlay:not(.dismissed) ~ .app-header,
-      .rotate-overlay:not(.dismissed) ~ .perspective-wrap {
-        visibility: hidden;
-        pointer-events: none;
-      }
-    }
-
-    /* ==========================================
-       COMPACT MOBILE LANDSCAPE OPTIMIZATION
-       ========================================== */
-    @media (orientation: landscape) and (max-height: 550px) {
-      html, body {
-        width: 100vw;
-        height: 100dvh;
-        overflow: hidden;
-      }
-      body {
-        padding: 0;
-        gap: 0;
-      }
-      .app-header {
-        padding: 4px 10px 2px;
-      }
+    /* Compact Landscape Height Tuning */
+    @media (max-height: 520px) {
+      .app-header { padding: 6px 12px 2px; }
       .brand-title { font-size: 14px; }
       .brand-sub { display: none; }
-      .biome-pill {
-        padding: 2px 6px;
-        font-size: 9px;
-      }
-      .icon-btn {
-        width: 28px;
-        height: 28px;
-        font-size: 14px;
-      }
-      .main-card {
-        padding: 0;
-        border-radius: 0;
-        gap: 0;
-      }
-      .stats-bar {
-        top: 32px;
-        gap: 4px;
-        padding: 0 10px;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-      }
-      .stat-box {
-        padding: 1px 4px;
-        border-radius: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 5px;
-      }
-      .stat-label { font-size: 7.5px; }
-      .stat-val {
-        font-size: 11px;
-        margin-top: 0;
-      }
-      .stat-biome { font-size: 10px; }
-      .board-well {
-        border-radius: 0;
-      }
-      .hud-pill, .ability-pill {
-        top: 52px;
-        padding: 2px 0;
-        font-size: 9px;
-      }
+      .biome-pill { font-size: 10px; }
+      .icon-btn { width: 28px; height: 28px; font-size: 14px; }
+      .stats-bar { top: 32px; width: min(94%, 640px); }
+      .stat-val { font-size: 12px; }
+      .stat-biome { font-size: 11px; }
+      .ability-label { top: 68px; font-size: 10px; }
+      .targets-label { bottom: 8px; left: 12px; font-size: 10px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Mobile Portrait Rotate Overlay -->
-  <div id="rotate-overlay" class="rotate-overlay" role="dialog" aria-label="Rotate Your Phone">
-    <div class="card-3d rotate-card">
-      <div class="rotate-phone-icon" aria-hidden="true"></div>
-      <h2 class="rotate-title">Rotate Your Phone</h2>
-      <p class="rotate-sub">Turn your device sideways to <strong>landscape mode</strong> for the best widescreen <strong>Candy Drop: Sling &amp; Smash</strong> experience.</p>
-      <div class="rotate-actions">
-        <button id="btn-rotate-lock" type="button" class="btn-emerald rotate-btn">Lock Landscape</button>
-        <button id="btn-play-anyway" type="button" class="btn-3d rotate-btn">Play Anyway</button>
+  <div id="app-shell">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Floating Header -->
+    <header class="app-header">
+      <div class="brand">
+        <span id="status-led" class="status-led"></span>
+        <div>
+          <h1 class="brand-title">CANDY DROP</h1>
+          <p class="brand-sub">SLING &amp; SMASH</p>
+        </div>
+      </div>
+
+      <span id="header-biome-pill" class="biome-pill mono">STANDARD STUDIO</span>
+
+      <div class="header-actions">
+        <button id="btn-fit-landscape" type="button" class="icon-btn" aria-label="Toggle Landscape Fit" title="Landscape Fit (90°)">↻</button>
+        <button id="btn-fullscreen" type="button" class="icon-btn" aria-label="Fullscreen and Lock Landscape" title="Fullscreen / Lock Landscape">⛶</button>
+        <button id="btn-sound" type="button" class="icon-btn" aria-label="Toggle Sound" title="Toggle Sound">🔊</button>
+        <button id="btn-theme" type="button" class="icon-btn" aria-label="Toggle Dark or Light Mode" title="Dark / Light">☀️</button>
+      </div>
+    </header>
+
+    <!-- Floating Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat-box">
+        <div class="stat-label">Score</div>
+        <div id="score-val" class="stat-val mono">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Best</div>
+        <div id="best-val" class="stat-val stat-accent mono">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Shots</div>
+        <div id="shots-val" class="stat-val stat-warn mono">4</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Level</div>
+        <div id="level-val" class="stat-val mono">1</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Biome Physics</div>
+        <div id="biome-tag-val" class="stat-val stat-biome mono">1.0G · 0W</div>
       </div>
     </div>
-  </div>
 
-  <!-- Header Bar -->
-  <header class="app-header">
-    <div class="brand">
-      <span id="status-led" class="status-led"></span>
-      <div>
-        <h1 class="brand-title">CANDY DROP</h1>
-        <p class="brand-sub">SLING &amp; SMASH</p>
+    <!-- Floating HUD Labels -->
+    <div id="targets-label" class="targets-label mono">TARGETS: 2</div>
+    <div id="ability-label" class="ability-label mono">TAP MID-AIR!</div>
+
+    <!-- Non-blocking Facebook WebView Banner -->
+    <div id="fb-banner" class="fb-banner" role="status">
+      <span>In-app browser: open in Chrome for native landscape</span>
+      <button id="btn-fb-rotate" type="button">Rotate</button>
+      <button id="btn-fb-dismiss" type="button">Hide</button>
+    </div>
+
+    <!-- Level Clear / Game Over Modal -->
+    <div id="overlay" class="game-overlay hidden">
+      <div id="overlay-badge" class="overlay-badge">Studio Arena</div>
+      <h2 id="overlay-title" class="overlay-title">LEVEL CLEAR!</h2>
+      <p id="overlay-sub" class="overlay-sub">All targets smashed.</p>
+      <div class="overlay-actions">
+        <button id="overlay-primary" type="button" class="overlay-btn btn-emerald">Next Level</button>
+        <button id="overlay-retry" type="button" class="overlay-btn btn-neutral">Retry</button>
       </div>
     </div>
-    <span id="header-biome-pill" class="biome-pill mono">STANDARD STUDIO</span>
-    <div class="header-actions">
-      <button id="btn-fullscreen" type="button" class="btn-3d icon-btn" aria-label="Fullscreen and Lock Landscape" title="Fullscreen / Landscape">⛶</button>
-      <button id="btn-sound" type="button" class="btn-3d icon-btn" aria-label="Toggle Sound" title="Toggle Sound">🔊</button>
-      <button id="btn-theme" type="button" class="btn-3d icon-btn" aria-label="Toggle Dark or Light Mode" title="Dark / Light">☀️</button>
-    </div>
-  </header>
-
-  <!-- 3D Perspective Main Studio Chassis -->
-  <div class="perspective-wrap">
-    <main id="main-card" class="card-3d main-card">
-      <div class="stats-bar">
-        <div class="stat-box">
-          <div class="stat-label">Score</div>
-          <div id="score-val" class="stat-val mono">0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Best</div>
-          <div id="best-val" class="stat-val stat-accent mono">0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Shots</div>
-          <div id="shots-val" class="stat-val stat-warn mono">4</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Level</div>
-          <div id="level-val" class="stat-val mono">1</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Biome Physics</div>
-          <div id="biome-tag-val" class="stat-val stat-biome mono">1.0G · 0W</div>
-        </div>
-      </div>
-
-      <div id="board-well" class="board-well">
-        <canvas id="game-canvas"></canvas>
-        <div id="targets-pill" class="hud-pill mono">TARGETS: 2</div>
-        <div id="ability-pill" class="ability-pill">TAP MID-AIR!</div>
-
-        <div id="overlay" class="game-overlay hidden">
-          <div id="overlay-badge" class="overlay-badge">Studio Arena</div>
-          <h2 id="overlay-title" class="overlay-title">LEVEL CLEAR!</h2>
-          <p id="overlay-sub" class="overlay-sub">All targets smashed.</p>
-          <div class="overlay-actions">
-            <button id="overlay-primary" type="button" class="btn-emerald overlay-btn">Next Level</button>
-            <button id="overlay-retry" type="button" class="btn-3d overlay-btn">Retry</button>
-          </div>
-        </div>
-      </div>
-    </main>
   </div>
 
   <script>
     (() => {
       'use strict';
-
-      // ==========================================
-      // GLOBAL ERROR GUARD (NEVER CRASH PREVIEW)
-      // ==========================================
-      window.addEventListener('error', (ev) => {
-        if (statusLed) statusLed.className = 'status-led is-over';
-        if (ev && ev.message) console.warn('Runtime guard:', ev.message);
-      });
-      window.addEventListener('unhandledrejection', (ev) => {
-        if (statusLed) statusLed.className = 'status-led is-over';
-        if (ev && ev.reason) console.warn('Promise guard:', ev.reason);
-      });
 
       // ==========================================
       // CONSTANTS, BIOMES & WORLD CONFIGURATION
@@ -841,9 +513,9 @@
 
       const WORLD_W = 1000;
       const WORLD_H = 560;
-      const GROUND_Y = 492;
+      const GROUND_Y = 496;
       const SLING_X = 185;
-      const SLING_Y = 392;
+      const SLING_Y = 396;
       const MAX_PULL = 98;
       const LAUNCH_POWER = 10.6;
       const BASE_GRAVITY = 960;
@@ -856,7 +528,7 @@
           gravityScale: 1.0,
           windAccel: 0,
           frictionScale: 1.0,
-          dark:  { accent: '#22d3ee', glow: 'rgba(34,211,238,0.30)', skyTop: '#091224', skyMid: '#13223b', skyBot: '#1e2d48', hillFar: '#0e192d', hillNear: '#122038', groundTop: '#38bdf8', groundBody: '#0c1526', grid: 'rgba(148,163,184,0.12)' },
+          dark:  { accent: '#22d3ee', glow: 'rgba(34,211,238,0.30)', skyTop: '#091224', skyMid: '#13223b', skyBot: '#1e2d48', hillFar: '#0e192d', hillNear: '#122038', groundTop: '#38bdf8', groundBody: '#0c1526', grid: 'rgba(148,163,184,0.10)' },
           light: { accent: '#0284c7', glow: 'rgba(2,132,199,0.24)',  skyTop: '#7dd3fc', skyMid: '#bae6fd', skyBot: '#eef6ff', hillFar: '#93c5fd', hillNear: '#bfdbfe', groundTop: '#0284c7', groundBody: '#334155', grid: 'rgba(15,23,42,0.08)' }
         },
         {
@@ -866,7 +538,7 @@
           gravityScale: 1.0,
           windAccel: 210,
           frictionScale: 0.96,
-          dark:  { accent: '#f59e0b', glow: 'rgba(245,158,11,0.32)', skyTop: '#1a120b', skyMid: '#2d1e12', skyBot: '#432c19', hillFar: '#24180f', hillNear: '#2f1f14', groundTop: '#fbbf24', groundBody: '#17100a', grid: 'rgba(251,191,36,0.12)' },
+          dark:  { accent: '#f59e0b', glow: 'rgba(245,158,11,0.32)', skyTop: '#1a120b', skyMid: '#2d1e12', skyBot: '#432c19', hillFar: '#24180f', hillNear: '#2f1f14', groundTop: '#fbbf24', groundBody: '#17100a', grid: 'rgba(251,191,36,0.10)' },
           light: { accent: '#d97706', glow: 'rgba(217,119,6,0.24)',  skyTop: '#fde68a', skyMid: '#fef3c7', skyBot: '#fffbeb', hillFar: '#fcd34d', hillNear: '#fde68a', groundTop: '#d97706', groundBody: '#451a03', grid: 'rgba(180,83,9,0.10)' }
         },
         {
@@ -876,7 +548,7 @@
           gravityScale: 0.42,
           windAccel: 0,
           frictionScale: 0.92,
-          dark:  { accent: '#c084fc', glow: 'rgba(192,132,252,0.34)', skyTop: '#120824', skyMid: '#221042', skyBot: '#351863', hillFar: '#1b0d36', hillNear: '#26124a', groundTop: '#d8b4fe', groundBody: '#120921', grid: 'rgba(192,132,252,0.14)' },
+          dark:  { accent: '#c084fc', glow: 'rgba(192,132,252,0.34)', skyTop: '#120824', skyMid: '#221042', skyBot: '#351863', hillFar: '#1b0d36', hillNear: '#26124a', groundTop: '#d8b4fe', groundBody: '#120921', grid: 'rgba(192,132,252,0.12)' },
           light: { accent: '#7e22ce', glow: 'rgba(126,34,206,0.22)',  skyTop: '#e9d5ff', skyMid: '#f3e8ff', skyBot: '#faf5ff', hillFar: '#d8b4fe', hillNear: '#e9d5ff', groundTop: '#7e22ce', groundBody: '#3b0764', grid: 'rgba(126,34,206,0.09)' }
         },
         {
@@ -886,7 +558,7 @@
           gravityScale: 0.95,
           windAccel: -45,
           frictionScale: 0.35,
-          dark:  { accent: '#67e8f9', glow: 'rgba(103,232,249,0.34)', skyTop: '#061a24', skyMid: '#0c2f3f', skyBot: '#14475e', hillFar: '#0a2533', hillNear: '#0f3649', groundTop: '#a5f3fc', groundBody: '#081f2b', grid: 'rgba(165,243,252,0.14)' },
+          dark:  { accent: '#67e8f9', glow: 'rgba(103,232,249,0.34)', skyTop: '#061a24', skyMid: '#0c2f3f', skyBot: '#14475e', hillFar: '#0a2533', hillNear: '#0f3649', groundTop: '#a5f3fc', groundBody: '#081f2b', grid: 'rgba(165,243,252,0.12)' },
           light: { accent: '#0891b2', glow: 'rgba(8,145,178,0.24)',  skyTop: '#cffafe', skyMid: '#e0f2fe', skyBot: '#f8fafc', hillFar: '#a5f3fc', hillNear: '#bae6fd', groundTop: '#0891b2', groundBody: '#164e63', grid: 'rgba(8,145,178,0.10)' }
         }
       ];
@@ -897,14 +569,14 @@
 
       const PROJECTILE_SPECS = {
         red:    { name: 'Red Sphere',      ability: 'Balanced Striker',    radius: 17, mass: 2.2, restitution: 0.45, color: '#ef4444', light: '#fca5a5', dark: '#991b1b', shape: 'circle' },
-        cyan:   { name: 'Cyan Star',       ability: 'TAP: SPEED DASH!',    radius: 16, mass: 1.6, restitution: 0.50, color: '#06b6d4', light: '#67e8f9', dark: '#155e75', shape: 'star' },
-        purple: { name: 'Purple Triangle', ability: 'TAP: TRIPLE SPLIT!',  radius: 16, mass: 1.5, restitution: 0.48, color: '#a855f7', light: '#d8b4fe', dark: '#6b21a8', shape: 'triangle' },
+        cyan:   { name: 'Cyan Star',       ability: 'TAP MID-AIR: DASH!',  radius: 16, mass: 1.6, restitution: 0.50, color: '#06b6d4', light: '#67e8f9', dark: '#155e75', shape: 'star' },
+        purple: { name: 'Purple Triangle', ability: 'TAP MID-AIR: SPLIT!', radius: 16, mass: 1.5, restitution: 0.48, color: '#a855f7', light: '#d8b4fe', dark: '#6b21a8', shape: 'triangle' },
         green:  { name: 'Green Hexagon',   ability: 'Heavy Crate Smasher', radius: 20, mass: 4.5, restitution: 0.25, color: '#10b981', light: '#6ee7b7', dark: '#065f46', shape: 'hex' }
       };
 
       const HANDCRAFTED_LEVELS = [
         {
-          queue: ['red', 'red', 'cyan', 'red'],
+          queue: ['red', 'cyan', 'purple', 'red'],
           blocks: [
             { kind: 'wood', x: 640, y: GROUND_Y - 40, w: 20, h: 80 },
             { kind: 'wood', x: 760, y: GROUND_Y - 40, w: 20, h: 80 },
@@ -1003,18 +675,23 @@
       ];
 
       // ==========================================
-      // DOM & GAME STATE
+      // DOM REFERENCES & STATE
       // ==========================================
-      let canvas = null, ctx = null, boardWell = null, mainCard = null;
-      let scoreEl = null, bestEl = null, shotsEl = null, levelEl = null, biomeTagEl = null, headerBiomePill = null;
-      let statusLed = null, targetsPill = null, abilityPill = null;
-      let overlay = null, overlayBadge = null, overlayTitle = null, overlaySub = null, overlayPrimary = null, overlayRetry = null;
-      let btnSound = null, btnTheme = null;
-      let btnFullscreen = null, btnRotateLock = null, btnPlayAnyway = null;
+      let appShell = null, canvas = null, ctx = null;
+      let scoreEl = null, bestEl = null, shotsEl = null, levelEl = null;
+      let biomeTagEl = null, headerBiomePill = null, statusLed = null;
+      let targetsLabel = null, abilityLabel = null;
+      let overlay = null, overlayBadge = null, overlayTitle = null, overlaySub = null;
+      let overlayPrimary = null, overlayRetry = null;
+      let btnFitLandscape = null, btnFullscreen = null, btnSound = null, btnTheme = null;
+      let fbBanner = null, btnFbRotate = null, btnFbDismiss = null;
+
+      let forceLandscape = false;
+      let userDisabledForceLandscape = false;
       let viewScale = 1, viewOffsetX = 0, viewOffsetY = 0;
+
       let score = 0, best = 0, level = 1, levelStartScore = 0;
       let showHint = true, soundOn = true, audioCtx = null;
-
       let queue = [], projectiles = [], activeProjectile = null;
       let blocks = [], targets = [], bumpers = [], platforms = [];
       let particles = [], popups = [], windStreaks = [];
@@ -1022,6 +699,16 @@
       let dragging = false, pullVec = { x: 0, y: 0 };
       let settleTimer = 0, levelState = 'aim';
       let shakeTimer = 0, animTime = 0, lastFrame = 0, pullCreakTimer = 0;
+
+      // Global error guards
+      window.addEventListener('error', (ev) => {
+        if (statusLed) statusLed.className = 'status-led is-over';
+        if (ev && ev.message) console.warn('Runtime guard:', ev.message);
+      });
+      window.addEventListener('unhandledrejection', (ev) => {
+        if (statusLed) statusLed.className = 'status-led is-over';
+        if (ev && ev.reason) console.warn('Promise guard:', ev.reason);
+      });
 
       // ==========================================
       // THEME, BIOME & PERSISTENCE
@@ -1265,18 +952,18 @@
         if (shotsEl) shotsEl.textContent = String(queue.length + (activeProjectile && !activeProjectile.launched ? 1 : 0));
         if (levelEl) levelEl.textContent = String(level);
         const aliveTargets = targets.filter(t => t.alive).length;
-        if (targetsPill) targetsPill.textContent = `TARGETS: ${aliveTargets}`;
+        if (targetsLabel) targetsLabel.textContent = `TARGETS: ${aliveTargets}`;
 
-        if (abilityPill) {
+        if (abilityLabel) {
           if (activeProjectile && activeProjectile.launched && !activeProjectile.abilityUsed) {
             const spec = PROJECTILE_SPECS[activeProjectile.type];
             if (activeProjectile.type === 'cyan' || activeProjectile.type === 'purple') {
-              abilityPill.textContent = spec.ability;
-              abilityPill.classList.add('show');
+              abilityLabel.textContent = spec.ability;
+              abilityLabel.classList.add('show');
               return;
             }
           }
-          abilityPill.classList.remove('show');
+          abilityLabel.classList.remove('show');
         }
       }
 
@@ -1563,10 +1250,7 @@
 
         for (const t of targets) {
           if (!t.alive) continue;
-          if (!Number.isFinite(t.x) || !Number.isFinite(t.y)) {
-            t.alive = false;
-            continue;
-          }
+          if (!Number.isFinite(t.x) || !Number.isFinite(t.y)) { t.alive = false; continue; }
           t.vy += grav * dt;
           t.x += t.vx * dt;
           t.y += t.vy * dt;
@@ -1603,9 +1287,7 @@
 
         for (const p of projectiles) {
           if (!p.alive) continue;
-          for (const b of blocks) {
-            if (b.alive) resolveCircleVsRect(p, b, true);
-          }
+          for (const b of blocks) if (b.alive) resolveCircleVsRect(p, b, true);
           for (const t of targets) {
             if (!t.alive) continue;
             const dx = p.x - t.x, dy = p.y - t.y, minDist = p.r + t.r;
@@ -1644,8 +1326,7 @@
           if (aliveTargets === 0) {
             settleTimer += dt;
             if (settleTimer >= 0.72) {
-              const shotsLeft = queue.length;
-              const bonus = shotsLeft * 400;
+              const bonus = queue.length * 400;
               if (bonus > 0) { score += bonus; saveBest(); }
               levelState = 'cleared';
               if (statusLed) statusLed.className = 'status-led';
@@ -1667,15 +1348,10 @@
             maxProjSpeed = Math.max(maxProjSpeed, Math.hypot(p.vx, p.vy));
             if (p.life <= 4.2) allTimedOut = false;
           }
-          for (const b of blocks) {
-            if (b.alive) maxBlockSpeed = Math.max(maxBlockSpeed, Math.hypot(b.vx, b.vy));
-          }
+          for (const b of blocks) if (b.alive) maxBlockSpeed = Math.max(maxBlockSpeed, Math.hypot(b.vx, b.vy));
 
-          if ((maxProjSpeed < 30 && maxBlockSpeed < 32) || allTimedOut) {
-            settleTimer += dt;
-          } else {
-            settleTimer = 0;
-          }
+          if ((maxProjSpeed < 30 && maxBlockSpeed < 32) || allTimedOut) settleTimer += dt;
+          else settleTimer = 0;
 
           if (settleTimer >= 0.65) {
             settleTimer = 0;
@@ -1755,13 +1431,6 @@
         ctx.restore();
 
         ctx.rotate(angle);
-
-        ctx.globalAlpha = 0.35;
-        ctx.fillStyle = '#000000';
-        traceShape(ctx, spec.shape, 3, r * 0.16, r);
-        ctx.fill();
-        ctx.globalAlpha = 1;
-
         const grad = ctx.createRadialGradient(-r * 0.32, -r * 0.35, r * 0.1, 0, 0, r * 1.15);
         grad.addColorStop(0, spec.light);
         grad.addColorStop(0.45, spec.color);
@@ -2002,7 +1671,14 @@
         const gridLine = cs.getPropertyValue('--grid-line').trim();
         const biome = getBiomeForLevel(level);
 
-        ctx.clearRect(0, 0, cssW, cssH);
+        // Full-bleed sky & ground fill covering entire viewport
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, cssH);
+        skyGrad.addColorStop(0, skyTop);
+        skyGrad.addColorStop(0.65, skyMid);
+        skyGrad.addColorStop(1, skyBot);
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, cssW, cssH);
+
         ctx.save();
         ctx.translate(viewOffsetX, viewOffsetY);
         ctx.scale(viewScale, viewScale);
@@ -2012,33 +1688,28 @@
           ctx.translate((Math.random() - 0.5) * mag, (Math.random() - 0.5) * mag);
         }
 
-        const skyGrad = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
-        skyGrad.addColorStop(0, skyTop); skyGrad.addColorStop(0.58, skyMid); skyGrad.addColorStop(1, skyBot);
-        ctx.fillStyle = skyGrad;
-        ctx.fillRect(0, 0, WORLD_W, GROUND_Y);
-
         ctx.strokeStyle = gridLine;
         ctx.lineWidth = 1;
-        for (let gx = 0; gx <= WORLD_W; gx += 60) {
-          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, GROUND_Y); ctx.stroke();
+        for (let gx = -240; gx <= WORLD_W + 240; gx += 60) {
+          ctx.beginPath(); ctx.moveTo(gx, -200); ctx.lineTo(gx, GROUND_Y); ctx.stroke();
         }
-        for (let gy = 0; gy <= GROUND_Y; gy += 60) {
-          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(WORLD_W, gy); ctx.stroke();
+        for (let gy = -120; gy <= GROUND_Y; gy += 60) {
+          ctx.beginPath(); ctx.moveTo(-240, gy); ctx.lineTo(WORLD_W + 240, gy); ctx.stroke();
         }
 
         ctx.fillStyle = hillFar;
         ctx.beginPath();
-        ctx.moveTo(0, GROUND_Y);
+        ctx.moveTo(-300, GROUND_Y);
         ctx.quadraticCurveTo(220, GROUND_Y - 125, 480, GROUND_Y - 58);
-        ctx.quadraticCurveTo(760, GROUND_Y - 155, WORLD_W, GROUND_Y - 70);
-        ctx.lineTo(WORLD_W, GROUND_Y); ctx.closePath(); ctx.fill();
+        ctx.quadraticCurveTo(760, GROUND_Y - 155, WORLD_W + 300, GROUND_Y - 70);
+        ctx.lineTo(WORLD_W + 300, GROUND_Y); ctx.closePath(); ctx.fill();
 
         ctx.fillStyle = hillNear;
         ctx.beginPath();
-        ctx.moveTo(0, GROUND_Y);
+        ctx.moveTo(-300, GROUND_Y);
         ctx.quadraticCurveTo(340, GROUND_Y - 45, 620, GROUND_Y - 92);
-        ctx.quadraticCurveTo(850, GROUND_Y - 32, WORLD_W, GROUND_Y - 48);
-        ctx.lineTo(WORLD_W, GROUND_Y); ctx.closePath(); ctx.fill();
+        ctx.quadraticCurveTo(850, GROUND_Y - 32, WORLD_W + 300, GROUND_Y - 48);
+        ctx.lineTo(WORLD_W + 300, GROUND_Y); ctx.closePath(); ctx.fill();
 
         if (Math.abs(biome.windAccel) > 10 || biome.id === 'lowg') {
           ctx.save();
@@ -2055,9 +1726,9 @@
         }
 
         ctx.fillStyle = groundBody;
-        ctx.fillRect(0, GROUND_Y, WORLD_W, WORLD_H - GROUND_Y);
+        ctx.fillRect(-400, GROUND_Y, WORLD_W + 800, WORLD_H + 400);
         ctx.fillStyle = groundTop;
-        ctx.fillRect(0, GROUND_Y, WORLD_W, 12);
+        ctx.fillRect(-400, GROUND_Y, WORLD_W + 800, 12);
 
         for (let i = 0; i < queue.length; i++) {
           const spec = PROJECTILE_SPECS[queue[i]] || PROJECTILE_SPECS.red;
@@ -2118,23 +1789,36 @@
       }
 
       // ==========================================
-      // INPUT, 3D TILT & RESIZE
+      // LANDSCAPE FALLBACK, POINTER REMAPPING & RESIZE
       // ==========================================
-      function screenToWorld(clientX, clientY) {
-        if (!canvas) return { x: SLING_X, y: SLING_Y };
-        const rect = canvas.getBoundingClientRect();
-        if (rect.width <= 0 || rect.height <= 0 || viewScale <= 0) return { x: SLING_X, y: SLING_Y };
-        return { x: (clientX - rect.left - viewOffsetX) / viewScale, y: (clientY - rect.top - viewOffsetY) / viewScale };
+      function isPortraitMobile() {
+        return window.innerWidth <= 900 && window.innerHeight > window.innerWidth;
       }
 
-      function updateChassisTilt(clientX, clientY) {
-        if (!mainCard || dragging) return;
-        const r = mainCard.getBoundingClientRect();
-        if (r.width <= 0 || r.height <= 0) return;
-        const nx = (clientX - r.left) / r.width - 0.5;
-        const ny = (clientY - r.top) / r.height - 0.5;
-        mainCard.style.setProperty('--tilt-y', `${(nx * 3.2).toFixed(2)}deg`);
-        mainCard.style.setProperty('--tilt-x', `${(-ny * 2.4).toFixed(2)}deg`);
+      function applyForceLandscape(enabled) {
+        forceLandscape = Boolean(enabled);
+        if (appShell) appShell.classList.toggle('force-landscape', forceLandscape);
+        if (btnFitLandscape) btnFitLandscape.classList.toggle('is-active', forceLandscape);
+        resizeCanvas();
+      }
+
+      function screenToWorld(clientX, clientY) {
+        if (!canvas || viewScale <= 0) return { x: SLING_X, y: SLING_Y };
+        const rect = canvas.getBoundingClientRect();
+        let localX, localY;
+        if (forceLandscape) {
+          // Canvas rotated +90deg clockwise around center:
+          // screen +X moves along local -Y, screen +Y moves along local +X
+          localX = clientY - rect.top;
+          localY = rect.right - clientX;
+        } else {
+          localX = clientX - rect.left;
+          localY = clientY - rect.top;
+        }
+        return {
+          x: (localX - viewOffsetX) / viewScale,
+          y: (localY - viewOffsetY) / viewScale
+        };
       }
 
       function onPointerDown(e) {
@@ -2149,16 +1833,13 @@
         if (Math.hypot(w.x - SLING_X, w.y - SLING_Y) < 120) {
           dragging = true;
           pullVec = { x: 0, y: 0 };
-          if (mainCard) { mainCard.style.setProperty('--tilt-x', '0deg'); mainCard.style.setProperty('--tilt-y', '0deg'); }
           playSfx('click');
         }
       }
 
       function onPointerMove(e) {
         const pt = e.touches ? e.touches[0] : e;
-        if (!pt) return;
-        updateChassisTilt(pt.clientX, pt.clientY);
-        if (!dragging || levelState !== 'aim') return;
+        if (!pt || !dragging || levelState !== 'aim') return;
         const w = screenToWorld(pt.clientX, pt.clientY);
         let dx = w.x - SLING_X, dy = w.y - SLING_Y;
         const dist = Math.hypot(dx, dy);
@@ -2182,41 +1863,89 @@
       }
 
       function resizeCanvas() {
-        if (!boardWell || !canvas) return;
-        const rect = boardWell.getBoundingClientRect();
-        const w = Math.max(1, Math.floor(rect.width)), h = Math.max(1, Math.floor(rect.height));
+        if (!appShell || !canvas) return;
+        const w = Math.max(1, Math.floor(appShell.clientWidth));
+        const h = Math.max(1, Math.floor(appShell.clientHeight));
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
         viewScale = Math.min(w / WORLD_W, h / WORLD_H);
         viewOffsetX = (w - WORLD_W * viewScale) * 0.5;
         viewOffsetY = (h - WORLD_H * viewScale) * 0.5;
       }
 
+      async function enterLandscapeFullscreen() {
+        playSfx('click');
+        try {
+          if (!document.fullscreenElement) {
+            const el = document.documentElement;
+            if (el.requestFullscreen) await el.requestFullscreen();
+            else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
+          } else {
+            if (document.exitFullscreen) await document.exitFullscreen();
+            else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
+          }
+        } catch (_) {}
+        try {
+          if (document.fullscreenElement && screen.orientation && screen.orientation.lock) {
+            await screen.orientation.lock('landscape');
+          }
+        } catch (_) {}
+        setTimeout(() => {
+          if (isPortraitMobile() && !userDisabledForceLandscape) applyForceLandscape(true);
+          else resizeCanvas();
+        }, 140);
+      }
+
+      function syncOrientation() {
+        if (isPortraitMobile()) {
+          if (!userDisabledForceLandscape) applyForceLandscape(true);
+          else resizeCanvas();
+        } else {
+          applyForceLandscape(false);
+        }
+      }
+
       // ==========================================
-      // SAFE DOM WIRING & INIT
+      // INIT & EVENT WIRING
       // ==========================================
       function init() {
+        appShell = document.getElementById('app-shell');
         canvas = document.getElementById('game-canvas');
         ctx = canvas ? canvas.getContext('2d') : null;
-        boardWell = document.getElementById('board-well');
-        mainCard = document.getElementById('main-card');
-        scoreEl = document.getElementById('score-val'); bestEl = document.getElementById('best-val');
-        shotsEl = document.getElementById('shots-val'); levelEl = document.getElementById('level-val');
-        biomeTagEl = document.getElementById('biome-tag-val'); headerBiomePill = document.getElementById('header-biome-pill');
-        statusLed = document.getElementById('status-led'); targetsPill = document.getElementById('targets-pill');
-        abilityPill = document.getElementById('ability-pill'); overlay = document.getElementById('overlay');
-        overlayBadge = document.getElementById('overlay-badge'); overlayTitle = document.getElementById('overlay-title');
-        overlaySub = document.getElementById('overlay-sub'); overlayPrimary = document.getElementById('overlay-primary');
+        scoreEl = document.getElementById('score-val');
+        bestEl = document.getElementById('best-val');
+        shotsEl = document.getElementById('shots-val');
+        levelEl = document.getElementById('level-val');
+        biomeTagEl = document.getElementById('biome-tag-val');
+        headerBiomePill = document.getElementById('header-biome-pill');
+        statusLed = document.getElementById('status-led');
+        targetsLabel = document.getElementById('targets-label');
+        abilityLabel = document.getElementById('ability-label');
+        overlay = document.getElementById('overlay');
+        overlayBadge = document.getElementById('overlay-badge');
+        overlayTitle = document.getElementById('overlay-title');
+        overlaySub = document.getElementById('overlay-sub');
+        overlayPrimary = document.getElementById('overlay-primary');
         overlayRetry = document.getElementById('overlay-retry');
-        btnSound = document.getElementById('btn-sound'); btnTheme = document.getElementById('btn-theme');
+        btnFitLandscape = document.getElementById('btn-fit-landscape');
         btnFullscreen = document.getElementById('btn-fullscreen');
-        btnRotateLock = document.getElementById('btn-rotate-lock');
-        btnPlayAnyway = document.getElementById('btn-play-anyway');
+        btnSound = document.getElementById('btn-sound');
+        btnTheme = document.getElementById('btn-theme');
+        fbBanner = document.getElementById('fb-banner');
+        btnFbRotate = document.getElementById('btn-fb-rotate');
+        btnFbDismiss = document.getElementById('btn-fb-dismiss');
+
+        initTheme();
         loadBest();
         loadProgress();
         initWindStreaks();
-        resizeCanvas();
+        syncOrientation();
         loadLevel(level, false);
+
+        if (/FBAN|FBAV/i.test(navigator.userAgent || '') && fbBanner) {
+          fbBanner.classList.add('show');
+        }
 
         if (canvas) {
           canvas.addEventListener('mousedown', onPointerDown);
@@ -2226,47 +1955,29 @@
         window.addEventListener('mouseup', onPointerUp);
         window.addEventListener('touchmove', (e) => { if (dragging) e.preventDefault(); onPointerMove(e); }, { passive: false });
         window.addEventListener('touchend', onPointerUp);
-        window.addEventListener('resize', resizeCanvas);
-        window.addEventListener('orientationchange', () => {
-          setTimeout(resizeCanvas, 120);
-        });
+        window.addEventListener('resize', syncOrientation);
+        window.addEventListener('orientationchange', () => setTimeout(syncOrientation, 120));
 
-        async function enterLandscapeFullscreen() {
-          playSfx('click');
-          try {
-            if (!document.fullscreenElement) {
-              const el = document.documentElement;
-              if (el.requestFullscreen) await el.requestFullscreen();
-              else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
-            } else {
-              if (document.exitFullscreen) await document.exitFullscreen();
-              else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
-            }
-          } catch (_) {}
-          try {
-            if (document.fullscreenElement && screen.orientation && screen.orientation.lock) {
-              await screen.orientation.lock('landscape');
-            }
-          } catch (_) {}
-          setTimeout(resizeCanvas, 120);
-        }
-
-        if (btnFullscreen) btnFullscreen.addEventListener('click', enterLandscapeFullscreen);
-        if (btnRotateLock) {
-          btnRotateLock.addEventListener('click', async () => {
-            await enterLandscapeFullscreen();
-            const rotOverlay = document.getElementById('rotate-overlay');
-            if (rotOverlay) rotOverlay.classList.add('dismissed');
-          });
-        }
-        if (btnPlayAnyway) {
-          btnPlayAnyway.addEventListener('click', () => {
+        if (btnFitLandscape) {
+          btnFitLandscape.addEventListener('click', () => {
             playSfx('click');
-            const rotOverlay = document.getElementById('rotate-overlay');
-            if (rotOverlay) rotOverlay.classList.add('dismissed');
-            resizeCanvas();
+            userDisabledForceLandscape = forceLandscape;
+            applyForceLandscape(!forceLandscape);
           });
         }
+        if (btnFbRotate) {
+          btnFbRotate.addEventListener('click', () => {
+            playSfx('click');
+            userDisabledForceLandscape = forceLandscape;
+            applyForceLandscape(!forceLandscape);
+          });
+        }
+        if (btnFbDismiss) {
+          btnFbDismiss.addEventListener('click', () => {
+            if (fbBanner) fbBanner.classList.remove('show');
+          });
+        }
+        if (btnFullscreen) btnFullscreen.addEventListener('click', enterLandscapeFullscreen);
         if (btnSound) {
           btnSound.addEventListener('click', () => {
             soundOn = !soundOn;
@@ -2275,26 +1986,23 @@
             saveProgress();
           });
         }
+        if (btnTheme) {
+          btnTheme.addEventListener('click', () => {
+            playSfx('click');
+            applyTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+          });
+        }
         if (overlayPrimary) {
           overlayPrimary.addEventListener('click', () => {
             playSfx('click');
-            if (levelState === 'cleared') {
-              loadLevel(level + 1, false);
-            } else {
-              loadLevel(level, true);
-            }
+            if (levelState === 'cleared') loadLevel(level + 1, false);
+            else loadLevel(level, true);
           });
         }
         if (overlayRetry) {
           overlayRetry.addEventListener('click', () => {
             playSfx('click');
             loadLevel(level, true);
-          });
-        }
-        if (btnTheme) {
-          btnTheme.addEventListener('click', () => {
-            playSfx('click');
-            applyTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
           });
         }
 
