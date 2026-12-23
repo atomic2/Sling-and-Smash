@@ -561,11 +561,29 @@
       text-transform: uppercase;
     }
 
+    .rotate-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .rotate-overlay.dismissed {
+      display: none !important;
+    }
+
+    .rotate-overlay.dismissed ~ .app-header,
+    .rotate-overlay.dismissed ~ .perspective-wrap,
+    .rotate-overlay.dismissed ~ .bottom-tray {
+      visibility: visible;
+      pointer-events: auto;
+    }
+
     @media (max-width: 900px) and (orientation: portrait) {
-      .rotate-overlay { display: flex; }
-      .app-header,
-      .perspective-wrap,
-      .bottom-tray {
+      .rotate-overlay:not(.dismissed) { display: flex; }
+      .rotate-overlay:not(.dismissed) ~ .app-header,
+      .rotate-overlay:not(.dismissed) ~ .perspective-wrap,
+      .rotate-overlay:not(.dismissed) ~ .bottom-tray {
         visibility: hidden;
         pointer-events: none;
       }
@@ -651,7 +669,10 @@
       <div class="rotate-phone-icon" aria-hidden="true"></div>
       <h2 class="rotate-title">Rotate Your Phone</h2>
       <p class="rotate-sub">Turn your device sideways to <strong>landscape mode</strong> for the best widescreen <strong>Candy Drop: Sling &amp; Smash</strong> experience.</p>
-      <button id="btn-rotate-lock" type="button" class="btn-emerald rotate-btn">Lock Landscape</button>
+      <div class="rotate-actions">
+        <button id="btn-rotate-lock" type="button" class="btn-emerald rotate-btn">Lock Landscape</button>
+        <button id="btn-play-anyway" type="button" class="btn-3d rotate-btn">Play Anyway</button>
+      </div>
     </div>
   </div>
 
@@ -917,7 +938,7 @@
       let statusLed = null, targetsPill = null, abilityPill = null;
       let overlay = null, overlayBadge = null, overlayTitle = null, overlaySub = null, overlayPrimary = null, overlayRetry = null;
       let btnHint = null, btnRestart = null, btnNext = null, btnSound = null, btnTheme = null;
-      let btnFullscreen = null, btnRotateLock = null;
+      let btnFullscreen = null, btnRotateLock = null, btnPlayAnyway = null;
       let viewScale = 1, viewOffsetX = 0, viewOffsetY = 0;
       let score = 0, best = 0, level = 1, levelStartScore = 0;
       let showHint = true, soundOn = true, audioCtx = null;
@@ -1609,7 +1630,14 @@
             } else {
               levelState = 'cleared';
               if (btnNext) btnNext.disabled = false;
+              if (statusLed) statusLed.className = 'status-led';
+              playSfx('levelup');
+              if (overlayBadge) overlayBadge.textContent = `Level ${level} Clear`;
+              if (overlayTitle) overlayTitle.textContent = 'LEVEL CLEAR!';
+              if (overlaySub) overlaySub.textContent = `Score: ${score.toLocaleString()} · Best: ${best.toLocaleString()}`;
+              if (overlayPrimary) overlayPrimary.textContent = 'Next Level';
               if (overlay) overlay.classList.remove('hidden');
+              saveProgress();
             }
             updateHud();
           }
@@ -2120,6 +2148,7 @@
         btnSound = document.getElementById('btn-sound'); btnTheme = document.getElementById('btn-theme');
         btnFullscreen = document.getElementById('btn-fullscreen');
         btnRotateLock = document.getElementById('btn-rotate-lock');
+        btnPlayAnyway = document.getElementById('btn-play-anyway');
         loadBest();
         loadProgress();
         initWindStreaks();
@@ -2160,7 +2189,67 @@
         }
 
         if (btnFullscreen) btnFullscreen.addEventListener('click', enterLandscapeFullscreen);
-        if (btnRotateLock) btnRotateLock.addEventListener('click', enterLandscapeFullscreen);
+        if (btnRotateLock) {
+          btnRotateLock.addEventListener('click', async () => {
+            await enterLandscapeFullscreen();
+            const rotOverlay = document.getElementById('rotate-overlay');
+            if (rotOverlay) rotOverlay.classList.add('dismissed');
+          });
+        }
+        if (btnPlayAnyway) {
+          btnPlayAnyway.addEventListener('click', () => {
+            playSfx('click');
+            const rotOverlay = document.getElementById('rotate-overlay');
+            if (rotOverlay) rotOverlay.classList.add('dismissed');
+            resizeCanvas();
+          });
+        }
+        if (btnHint) {
+          btnHint.addEventListener('click', () => {
+            playSfx('click');
+            showHint = !showHint;
+            btnHint.textContent = showHint ? '💡 Hint: ON' : '💡 Hint: OFF';
+            btnHint.classList.toggle('btn-hint-on', showHint);
+            saveProgress();
+          });
+        }
+        if (btnSound) {
+          btnSound.addEventListener('click', () => {
+            soundOn = !soundOn;
+            btnSound.textContent = soundOn ? '🔊' : '🔇';
+            if (soundOn) playSfx('click');
+            saveProgress();
+          });
+        }
+        if (btnRestart) {
+          btnRestart.addEventListener('click', () => {
+            playSfx('click');
+            loadLevel(level, true);
+          });
+        }
+        if (btnNext) {
+          btnNext.addEventListener('click', () => {
+            if (btnNext.disabled) return;
+            playSfx('click');
+            loadLevel(level + 1, false);
+          });
+        }
+        if (overlayPrimary) {
+          overlayPrimary.addEventListener('click', () => {
+            playSfx('click');
+            if (levelState === 'cleared') {
+              loadLevel(level + 1, false);
+            } else {
+              loadLevel(level, true);
+            }
+          });
+        }
+        if (overlayRetry) {
+          overlayRetry.addEventListener('click', () => {
+            playSfx('click');
+            loadLevel(level, true);
+          });
+        }
         if (btnTheme) {
           btnTheme.addEventListener('click', () => {
             playSfx('click');
